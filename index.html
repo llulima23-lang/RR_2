@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MF | Sistema de Resultados</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">MF</div>
+          <div>
+            <strong>Resultados</strong>
+            <span>DRE 2026</span>
+          </div>
+        </div>
+
+        <section class="login-panel" id="loginPanel">
+          <label for="profileSelect">Perfil</label>
+          <select id="profileSelect"></select>
+          <label for="passwordInput">Senha</label>
+          <input id="passwordInput" type="password" placeholder="Senha do perfil" />
+          <button id="loginButton">Entrar</button>
+          <button id="logoutButton" class="secondary hidden" type="button">Sair</button>
+          <p id="loginMessage" class="muted"></p>
+        </section>
+
+        <nav id="menuTree" class="menu-tree" aria-label="Operações"></nav>
+
+        <div class="sheet-box">
+          <label for="sheetEndpoint">Google Sheets / Apps Script</label>
+          <input id="sheetEndpoint" type="url" placeholder="URL do endpoint JSON" />
+          <button id="syncButton">Sincronizar dados</button>
+          <p class="muted">Em produção, este campo fica fixo no ambiente do sistema.</p>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="sectionLabel">Operação</p>
+            <h1 id="profileTitle">Selecione um perfil</h1>
+            <p id="profileSubtitle">A visão será liberada após autenticação.</p>
+          </div>
+          <div class="topbar-actions">
+            <button id="presentationButton" class="secondary" type="button">Modo Datashow</button>
+            <div class="period-card">
+              <span>Mês atual</span>
+              <strong>Mai/2026 parcial</strong>
+              <small>Comparativo com Abr/2026</small>
+            </div>
+          </div>
+        </header>
+
+        <div class="tabs" role="tablist">
+          <button class="active" data-view="executive">Visão Geral</button>
+          <button data-view="funnel">Funil</button>
+          <button data-view="billing">Faturamento</button>
+          <button data-view="quartiles">Quartil</button>
+          <button data-view="digital">Digital</button>
+          <button data-view="analysis">Análises</button>
+          <button data-view="closing">Encerramento</button>
+        </div>
+
+        <section id="lockedState" class="empty-state">
+          <h2>Acesso restrito por supervisor</h2>
+          <p>Escolha o perfil no menu lateral e informe a senha cadastrada. Cada pessoa acessa somente a própria operação.</p>
+        </section>
+
+        <section id="dashboard" class="dashboard hidden">
+          <section class="view active" data-panel="executive">
+            <div class="kpi-grid" id="kpiGrid"></div>
+            <div class="two-col">
+              <article class="panel">
+                <div class="panel-title">
+                  <h2>Histórico do Ano</h2>
+                  <span>Jan a Mai</span>
+                </div>
+                <div id="historyBars" class="history-bars"></div>
+              </article>
+              <article class="panel">
+                <div class="panel-title">
+                  <h2>Observações Obrigatórias</h2>
+                  <span>Gestão</span>
+                </div>
+                <ul id="insightList" class="insight-list"></ul>
+              </article>
+            </div>
+          </section>
+
+          <section class="view" data-panel="funnel">
+            <div class="panel">
+              <div class="panel-title">
+                <h2>Funil de Indicadores</h2>
+                <span>Abril fechado x Maio parcial</span>
+              </div>
+              <div class="workdays">
+                <div><span>Abril</span><strong>22 dias úteis</strong></div>
+                <div><span>Maio parcial</span><strong>9 dias úteis</strong></div>
+                <div><span>Ritmo esperado</span><strong id="paceLabel">41%</strong></div>
+              </div>
+              <div id="funnelChart" class="funnel-chart"></div>
+            </div>
+          </section>
+
+          <section class="view" data-panel="billing">
+            <div class="panel billing-panel">
+              <div class="panel-title">
+                <h2>Faturamento</h2>
+                <span>Meta e alcance</span>
+              </div>
+              <div class="billing-meter">
+                <strong id="billingPercent">0%</strong>
+                <div class="meter"><span id="billingBar"></span></div>
+                <p id="billingText"></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="view" data-panel="quartiles">
+            <div class="panel">
+              <div class="panel-title">
+                <h2>Quartil por Turno</h2>
+                <span>1º quartil = 100%</span>
+              </div>
+              <div id="quartileGrid" class="quartile-grid"></div>
+            </div>
+          </section>
+
+          <section class="view" data-panel="digital">
+            <div class="panel">
+              <div class="panel-title">
+                <h2>Mapa Digital</h2>
+                <span>Operações com ações digitais</span>
+              </div>
+              <div id="digitalMap" class="digital-map"></div>
+            </div>
+          </section>
+
+          <section class="view" data-panel="analysis">
+            <div class="panel">
+              <div class="panel-title">
+                <h2>Aba Livre do Supervisor</h2>
+                <span>Texto salvo localmente no protótipo</span>
+              </div>
+              <textarea id="freeAnalysis" rows="10" placeholder="Inclua aqui análises adicionais, plano de ação, riscos e decisões do mês."></textarea>
+              <button id="saveAnalysis">Salvar análise</button>
+            </div>
+          </section>
+
+          <section class="view" data-panel="closing">
+            <div class="closing-card">
+              <p>“A melhor maneira de prever o futuro é criá-lo.”</p>
+              <strong>Peter Drucker</strong>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
